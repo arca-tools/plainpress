@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainPress — 100% Local Exporter for ChatGPT, Gemini &amp; Claude</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f6f8;
+      --border: #e5e7eb;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero {
+      padding: 84px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--body);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+    .btn-primary:hover { background: #27272a; }
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .feature h3 {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+    .feature p {
+      font-size: 14.5px;
+      color: var(--body);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .plan.pro {
+      background: #ffffff;
+      border-color: var(--ink);
+    }
+    .plan h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 12px 0 18px;
+    }
+    .price span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .plan ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--body);
+      margin-bottom: 22px;
+    }
+    .plan ul li::before {
+      content: "✓ ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--body); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11" />
+            <path d="M7.5 11.5L12 16l4.5-4.5" />
+            <path d="M5 19.5h14" />
+          </svg>
+        </span>
+        PlainPress
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms &amp; Refunds</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Unlimited local AI chat exports. Zero cloud uploads.</h1>
+      <p>
+        One Chrome &amp; Edge extension for ChatGPT, Google Gemini, and Claude. Export clean vector PDFs, Word (.doc), Markdown, TXT, and JSON completely offline.
+      </p>
+      <a class="btn-primary" href="#pricing">Get Pro — $9.90 one-time</a>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Why switch from subscription exporters?</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Zero server uploads</h3>
+          <p>Other exporters upload your private chats to third-party servers just to render a PDF. PlainPress generates crisp vector PDFs locally in your browser, keeping math formulas, tables, and code blocks intact.</p>
+        </div>
+        <div class="feature">
+          <h3>One extension for ChatGPT, Gemini &amp; Claude</h3>
+          <p>Stop juggling separate paid extensions for each AI platform. One clean, distraction-free export studio handles all three.</p>
+        </div>
+        <div class="feature">
+          <h3>Built for Word, Google Docs &amp; PDF</h3>
+          <p>Download formatted Word (.doc) files in one click, paste rich text straight into Google Docs or Notion, add a table of contents, and adjust A4 or Letter margins.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Pay once, no subscription</h2>
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0 <span>forever, no daily limits</span></div>
+          <ul>
+            <li>Unlimited full-chat local PDFs (no daily cap, subtle footer)</li>
+            <li>Unlimited Markdown (.md), plain text (.txt), and JSON</li>
+            <li>Preserves math formulas, code blocks, and tables</li>
+            <li>Works on ChatGPT, Gemini, and Claude — no account required</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <div class="price">$9.90 <span>one-time · all 3 platforms</span></div>
+          <ul>
+            <li>Pick specific turns &amp; hide prompts (AI-only mode)</li>
+            <li>Custom titles, subtitles &amp; watermark-free PDFs</li>
+            <li>One-click Word (.doc), Copy for Docs, and offline HTML</li>
+            <li>Table of contents, Serif/Compact/Dialogue layouts, A4/Letter margins &amp; 14-day money-back guarantee</li>
+          </ul>
+          <a class="btn-primary" href="mailto:plainpress@protonmail.com?subject=PlainPress%20Pro%20License">Get Lifetime License ($9.90)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>PlainPress is an independent tool not affiliated with OpenAI, Google, or Anthropic.</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refunds</a>
+        <a href="mailto:plainpress@protonmail.com">plainpress@protonmail.com</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
