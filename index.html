@@ -100,8 +100,17 @@
       margin: 0 auto 30px;
       line-height: 1.65;
     }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--ink);
       color: #ffffff;
       padding: 12px 24px;
@@ -112,6 +121,39 @@
       transition: background-color 150ms ease;
     }
     .btn-primary:hover { background: #27272a; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #d1d5db;
+      padding: 11px 22px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-secondary:hover { background: #f9fafb; border-color: #9ca3af; }
+    .hero-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .preview-wrap {
+      margin-top: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      background: var(--surface);
+    }
+    .preview-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .section {
       padding: 56px 0;
       border-top: 1px solid var(--border);
@@ -224,7 +266,14 @@
       <p>
         One Chrome &amp; Edge extension for ChatGPT, Google Gemini, and Claude. Export clean vector PDFs, Word (.doc), Markdown, TXT, and JSON completely offline.
       </p>
-      <a class="btn-primary" href="#pricing">Get Pro — $9.90 one-time</a>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hpnkiocebffbpkhbjoebjmebplhcific" target="_blank" rel="noopener">Install Free on Edge</a>
+        <a class="btn-secondary" href="#pricing">Get Pro — $9.90 one-time</a>
+      </div>
+      <div class="hero-note">Live on Microsoft Edge Add-ons · Chrome Web Store coming soon</div>
+      <div class="preview-wrap">
+        <img src="studio-preview.png" alt="PlainPress Export Studio preview showing ChatGPT, Gemini, and Claude local PDF and Word export" />
+      </div>
     </section>
 
     <section id="features" class="section">
